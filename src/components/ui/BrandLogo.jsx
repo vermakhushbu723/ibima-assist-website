@@ -26,17 +26,17 @@ export const IMark = ({ className = '' }) => (
     </svg>
 );
 
-// "iBima Assist" as one unit. Size it with a font-size class on the
-// parent or via `className`; every part scales in em.
+// "iBima Assist" as one unit: the client's logo artwork (public/logo-ibima.png;
+// logo-ibima-dark.png has white "Bima" for dark backgrounds). Size it with a
+// font-size class on the parent or via `className`; the image scales in em.
 export const Wordmark = ({ onDark = false, className = '' }) => (
-    <span className={`inline-flex items-baseline whitespace-nowrap leading-none tracking-tight ${className}`} aria-label={BRAND.name}>
-        <IMark className="relative top-[0.08em] mr-[0.05em] h-[1.36em] w-auto shrink-0 self-baseline" />
-        <span aria-hidden="true" className="font-extrabold" style={{ color: onDark ? '#ffffff' : 'var(--color-logo-navy)' }}>
-            {BRAND.nameLead}
-        </span>
-        <span aria-hidden="true" className="ml-[0.26em] font-bold" style={{ color: 'var(--color-logo-teal)' }}>
-            {BRAND.nameTrail}
-        </span>
+    <span className={`inline-flex items-center leading-none ${className}`}>
+        <img
+            src={onDark ? '/logo-ibima-dark.png' : '/logo-ibima.png'}
+            alt={BRAND.name}
+            className="block h-[2.1em] w-auto max-w-none"
+            draggable="false"
+        />
     </span>
 );
 
