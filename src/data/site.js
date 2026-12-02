@@ -17,7 +17,7 @@ export const BRAND = {
     // "Powered by …" in the header strip and throughout the footer.
     operator: 'VroomSync Expertise Pvt Ltd',
     operatorShort: 'VroomSync Expertise',
-    established: 2018,
+    established: 2025,
 };
 
 // =============================================================

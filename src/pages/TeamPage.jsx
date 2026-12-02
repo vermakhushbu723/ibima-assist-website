@@ -11,45 +11,39 @@ import usePageMeta from '../hooks/usePageMeta';
 import { PHOTOS } from '../data/images';
 import { TEAM_CAPABILITIES, TEAM_PROFILES } from '../data/content';
 
-/**
- * Individual leadership cards render as clearly-marked placeholders
- * until the client supplies real names, roles and photographs —
- * see TEAM_PROFILES in src/data/content.js. The stock portrait is a
- * visual stand-in only, which is why the badge stays prominent.
- */
+/** One team member: round photo, name, role, licence number, experience and a short description. */
 const ProfileCard = ({ person, index }) => (
     <Reveal delay={index * 100} from="up">
         <div className="card card-hover group h-full overflow-hidden text-center">
-            <div className="relative">
-                {person.photo && PHOTOS[person.photo] ? (
-                    <Img
-                        base={PHOTOS[person.photo]}
-                        alt=""
-                        ratio="aspect-[4/5]"
-                        zoom
-                        imgClassName={person.placeholder ? 'grayscale-[0.35]' : ''}
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-                    </Img>
+            <div className="relative bg-gradient-to-br from-brand-600 via-brand-700 to-[#3b1fa8] px-6 pb-7 pt-8">
+                {person.experience ? (
+                    <span className="absolute left-3 top-3 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-950 shadow">
+                        {person.experience}
+                    </span>
+                ) : null}
+                {person.image ? (
+                    <img
+                        src={person.image}
+                        alt={person.name}
+                        loading="lazy"
+                        className="mx-auto h-40 w-40 rounded-full object-cover shadow-xl ring-4 ring-white/90 transition-transform duration-500 group-hover:scale-105 sm:h-44 sm:w-44"
+                    />
                 ) : (
-                    <div className="flex aspect-[4/5] items-center justify-center bg-gradient-to-br from-brand-50 to-slate-100">
-                        <span className="grid h-20 w-20 place-items-center rounded-full bg-white text-slate-300 shadow-inner ring-1 ring-slate-200">
-                            <Icon name="user" className="h-9 w-9" strokeWidth={1.4} />
-                        </span>
-                    </div>
-                )}
-
-                {person.placeholder && (
-                    <span className="absolute right-3 top-3 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-950 shadow">
-                        Placeholder
+                    <span className="mx-auto grid h-40 w-40 place-items-center rounded-full bg-white text-slate-300 ring-4 ring-white/90">
+                        <Icon name="user" className="h-12 w-12" strokeWidth={1.4} />
                     </span>
                 )}
             </div>
 
             <div className="p-6">
-                <h3 className="text-base font-bold text-ink">{person.name}</h3>
-                <p className="mt-1 text-sm font-medium text-brand-600">{person.role}</p>
-                <p className="mt-3 text-[13px] leading-relaxed text-slate-500">{person.bio}</p>
+                {person.license ? (
+                    <span className="inline-block rounded-md bg-amber-100 px-2.5 py-1 text-[12px] font-bold tracking-wide text-amber-900">
+                        {person.license}
+                    </span>
+                ) : null}
+                <h3 className="mt-3 text-lg font-bold text-ink">{person.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-brand-600">{person.role}</p>
+                <p className="mt-3 text-[13px] leading-relaxed text-slate-600">{person.bio}</p>
             </div>
         </div>
     </Reveal>
@@ -140,29 +134,19 @@ const TeamPage = () => {
                 </div>
             </Section>
 
-            {/* Leadership — placeholders */}
+            {/* Team members */}
             <Section tone="muted">
                 <SectionHeading
-                    eyebrow="Leadership"
-                    title="The people accountable for it"
-                    lead="Profiles are being finalised — names, roles and photographs will appear here shortly."
+                    eyebrow="Our experts"
+                    title="The surveyors behind every assessment"
+                    lead="IRDA-licensed surveyors and loss assessors with years of motor and non-motor claim experience."
                 />
 
-                <div className="mt-10 grid gap-4 xs:grid-cols-2 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+                <div className="mx-auto mt-10 grid max-w-3xl gap-5 xs:grid-cols-2 sm:mt-12">
                     {TEAM_PROFILES.map((p, i) => (
-                        <ProfileCard key={`${p.role}-${i}`} person={p} index={i} />
+                        <ProfileCard key={p.name} person={p} index={i} />
                     ))}
                 </div>
-
-                <Reveal delay={200} className="mx-auto mt-10 max-w-2xl">
-                    <p className="rounded-xl border border-dashed border-slate-300 bg-white/70 p-4 text-center text-[13px] leading-relaxed text-slate-500">
-                        <strong className="font-semibold text-slate-600">Note for the site owner:</strong> replace the
-                        entries in <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[12px]">TEAM_PROFILES</code>{' '}
-                        (<code className="rounded bg-slate-100 px-1.5 py-0.5 text-[12px]">src/data/content.js</code>)
-                        with real names, designations, biographies and photographs. This notice disappears once{' '}
-                        <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[12px]">placeholder</code> is removed.
-                    </p>
-                </Reveal>
             </Section>
 
             {/* Working with us */}

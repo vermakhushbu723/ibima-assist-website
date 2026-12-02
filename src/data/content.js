@@ -162,31 +162,23 @@ export const TEAM_CAPABILITIES = [
     },
 ];
 
-// TODO: replace with real leadership names, roles, bios and photographs.
-// `photo` keys into PHOTOS in src/data/images.js. Until real people are
-// supplied these are stock portraits and the cards render with a visible
-// "Placeholder" badge plus an on-page note — do not ship as-is.
+// Team members shown on the Team page. `image` = photo in public/team/.
 export const TEAM_PROFILES = [
     {
-        name: 'Leadership profile',
-        role: 'Founder & Chief Executive Officer',
-        bio: 'Bio to be supplied.',
-        photo: 'portraitA',
-        placeholder: true,
+        name: 'Mr. Gautam Gandotra',
+        role: 'Surveyor & Loss Assessor',
+        experience: '16 Years Experience',
+        license: 'IRDA/IND/SLA-75079',
+        bio: 'Diploma in Mechanical Engineering. Licensed Surveyor IRDA (Motor, Engineering & Miscellaneous).',
+        image: '/team/gautam-gandotra.png',
     },
     {
-        name: 'Leadership profile',
-        role: 'Chief Operating Officer',
-        bio: 'Bio to be supplied.',
-        photo: 'portraitB',
-        placeholder: true,
-    },
-    {
-        name: 'Leadership profile',
-        role: 'Chief Technology Officer',
-        bio: 'Bio to be supplied.',
-        photo: 'portraitC',
-        placeholder: true,
+        name: 'Mr. Rinku Saini',
+        role: 'Surveyor & Loss Assessor',
+        experience: '10 Years Experience',
+        license: 'IRDA/IND/SLA-122807',
+        bio: 'Licensed Surveyor IRDA (Motor).',
+        image: '/team/rinku-saini.png',
     },
 ];
 
