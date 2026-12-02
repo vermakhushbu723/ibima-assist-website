@@ -162,7 +162,7 @@ export const TEAM_CAPABILITIES = [
     },
 ];
 
-// Team members shown on the Team page. `image` = photo in public/team/.
+// Team members shown on the Team page. `image` = photo in public/people/.
 export const TEAM_PROFILES = [
     {
         name: 'Mr. Gautam Gandotra',
@@ -170,7 +170,7 @@ export const TEAM_PROFILES = [
         experience: '16 Years Experience',
         license: 'IRDA/IND/SLA-75079',
         bio: 'Diploma in Mechanical Engineering. Licensed Surveyor IRDA (Motor, Engineering & Miscellaneous).',
-        image: '/team/gautam-gandotra.png',
+        image: '/people/gautam-gandotra.png',
     },
     {
         name: 'Mr. Rinku Saini',
@@ -178,7 +178,7 @@ export const TEAM_PROFILES = [
         experience: '10 Years Experience',
         license: 'IRDA/IND/SLA-122807',
         bio: 'Licensed Surveyor IRDA (Motor).',
-        image: '/team/rinku-saini.png',
+        image: '/people/rinku-saini.png',
     },
 ];
 
