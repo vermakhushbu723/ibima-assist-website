@@ -142,7 +142,7 @@ const TeamPage = () => {
                     lead="IRDA-licensed surveyors and loss assessors with years of motor and non-motor claim experience."
                 />
 
-                <div className="mx-auto mt-10 grid max-w-3xl gap-5 xs:grid-cols-2 sm:mt-12">
+                <div className="mx-auto mt-10 grid max-w-5xl gap-5 xs:grid-cols-2 sm:mt-12 lg:grid-cols-3">
                     {TEAM_PROFILES.map((p, i) => (
                         <ProfileCard key={p.name} person={p} index={i} />
                     ))}

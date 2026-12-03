@@ -230,7 +230,7 @@ const AboutPage = () => {
 
                 <div className="mx-auto mt-12 max-w-3xl sm:mt-14">
                     {MILESTONES.map((m, i) => (
-                        <Reveal key={m.year} delay={i * 100} from="left">
+                        <Reveal key={m.title} delay={i * 100} from="left">
                             <div className="group relative flex gap-4 pb-8 last:pb-0 sm:gap-6 sm:pb-9">
                                 {i < MILESTONES.length - 1 && (
                                     <span className="absolute left-[1.75rem] top-[3.4rem] h-[calc(100%-2.6rem)] w-px bg-slate-200 sm:left-[2.15rem] sm:top-14 sm:h-[calc(100%-3rem)]" />

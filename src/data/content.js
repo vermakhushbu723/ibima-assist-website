@@ -127,13 +127,13 @@ export const VALUES = [
     },
 ];
 
-// Company timeline. TODO: confirm dates and milestones with the client.
+// Company timeline (founded 2025).
 export const MILESTONES = [
-    { year: '2018', title: 'Founded', detail: 'Started as a motor survey practice serving insurers and surveyor firms.' },
-    { year: '2021', title: 'Digital capture', detail: 'The guided survey journey replaced the ad-hoc photo-and-email process.' },
-    { year: '2023', title: 'Claims console', detail: 'Intimation, allocation, ILA/FLA and fee-bill workflow brought onto one platform.' },
-    { year: '2024', title: 'Native mobile', detail: 'The full survey journey shipped as a native Android and iOS application.' },
-    { year: '2025', title: 'AI assessment', detail: 'Segmentation-based damage detection with a rules-driven cost engine and drafted ILA narrative.' },
+    { year: '2025', title: 'Founded', detail: 'iBima Assist started as a motor survey and claims-technology company serving insurers and surveyor firms.' },
+    { year: '2025', title: 'Digital capture', detail: 'The guided survey weblink replaced the ad-hoc photo-and-email process.' },
+    { year: '2025', title: 'Claims console', detail: 'Intimation, allocation, ILA/FLA and fee-bill workflow brought onto one platform.' },
+    { year: '2026', title: 'Native mobile', detail: 'The full survey journey shipped as a native Android and iOS application.' },
+    { year: '2026', title: 'AI assessment', detail: 'Segmentation-based damage detection with a rules-driven cost engine and drafted ILA narrative.' },
 ];
 
 // Team capability blocks — real and safe to publish. Individual
@@ -179,6 +179,13 @@ export const TEAM_PROFILES = [
         license: 'IRDA/IND/SLA-122807',
         bio: 'Licensed Surveyor IRDA (Motor).',
         image: '/people/rinku-saini.png',
+    },
+    {
+        // TODO: name / designation to be confirmed by the client.
+        name: 'iBima Assist Leadership',
+        role: 'Leadership Team',
+        bio: 'Guides the claims operations, surveyor network and product direction of iBima Assist.',
+        image: '/people/leadership.jpg',
     },
 ];
 
